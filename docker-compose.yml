@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  devscripts:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: devscripts:latest
+    container_name: devscripts
+    volumes:
+      # Mount your projects directory
+      - ${HOME}/projects:/workspace:rw
+
+      # Mount Git config
+      - ${HOME}/.gitconfig:/root/.gitconfig:ro
+
+      # Mount SSH keys (for Git operations)
+      - ${HOME}/.ssh:/root/.ssh:ro
+
+      # Mount AWS config (optional)
+      - ${HOME}/.aws:/root/.aws:rw
+
+      # Mount Docker socket (for Docker commands)
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+
+      # Mount Kubernetes config (optional)
+      - ${HOME}/.kube:/root/.kube:ro
+
+    # Keep container running
+    stdin_open: true
+    tty: true
+
+    # Network mode for accessing host services
+    network_mode: host
+
+    # Environment variables
+    environment:
+      - TZ=UTC
+
+    # Override entrypoint for interactive mode
+    # entrypoint: /bin/bash

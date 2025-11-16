@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#
+# DevScripts - Shell wrapper for Python CLI
+# This wrapper allows you to run devscripts from anywhere
+#
+
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+
+# Run the Python CLI with all arguments
+python3 "$PROJECT_DIR/run.py" "$@"

@@ -1,0 +1,12 @@
+# DevScripts Requirements
+# Python dependencies for developer automation scripts
+
+# CLI framework
+typer[all]>=0.9.0
+click>=8.1.0
+
+# For colored terminal output (included with typer[all] but explicit for clarity)
+rich>=13.0.0
+
+# Utilities
+python-dateutil>=2.8.0
