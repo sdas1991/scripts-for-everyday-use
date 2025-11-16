@@ -14,6 +14,13 @@ from devscripts.kubernetes import restart_deployments, pod_logs, cleanup_pods
 from devscripts.env import generate_ssh_key, bootstrap_dev, aws_sso_login
 from devscripts.productivity import cleanup_projects, backup_configs, focus_timer, resource_monitor
 from devscripts.ai import extract_errors, git_summary
+from devscripts.net import show_ports
+from devscripts.api import test
+from devscripts.docs import changelog
+from devscripts.db import backup
+from devscripts.files import deduplicate
+from devscripts.security import check_certs
+from devscripts.dev import scaffold
 
 # Create main app
 app = typer.Typer(
@@ -53,6 +60,13 @@ def main(
       • env          - Environment setup
       • productivity - Productivity tools
       • ai           - AI-powered analysis tools
+      • net          - Network utilities
+      • api          - API development tools
+      • docs         - Documentation automation
+      • db           - Database utilities
+      • files        - File management
+      • security     - Security tools
+      • dev          - Development workflow
     """
     pass
 
@@ -100,6 +114,41 @@ ai_app = typer.Typer(help="AI-powered analysis tools", no_args_is_help=True)
 ai_app.command("extract-errors")(extract_errors.main)
 ai_app.command("git-summary")(git_summary.main)
 app.add_typer(ai_app, name="ai")
+
+# Network commands
+net_app = typer.Typer(help="Network utilities", no_args_is_help=True)
+net_app.command("show-ports")(show_ports.main)
+app.add_typer(net_app, name="net")
+
+# API commands
+api_app = typer.Typer(help="API development tools", no_args_is_help=True)
+api_app.command("test")(test.main)
+app.add_typer(api_app, name="api")
+
+# Documentation commands
+docs_app = typer.Typer(help="Documentation automation", no_args_is_help=True)
+docs_app.command("changelog")(changelog.main)
+app.add_typer(docs_app, name="docs")
+
+# Database commands
+db_app = typer.Typer(help="Database utilities", no_args_is_help=True)
+db_app.command("backup")(backup.main)
+app.add_typer(db_app, name="db")
+
+# File management commands
+files_app = typer.Typer(help="File management", no_args_is_help=True)
+files_app.command("deduplicate")(deduplicate.main)
+app.add_typer(files_app, name="files")
+
+# Security commands
+security_app = typer.Typer(help="Security tools", no_args_is_help=True)
+security_app.command("check-certs")(check_certs.main)
+app.add_typer(security_app, name="security")
+
+# Development commands
+dev_app = typer.Typer(help="Development workflow", no_args_is_help=True)
+dev_app.command("scaffold")(scaffold.main)
+app.add_typer(dev_app, name="dev")
 
 
 if __name__ == "__main__":

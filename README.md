@@ -47,6 +47,27 @@ A modular collection of handy scripts and developer utilities to automate everyd
 - **Extract Errors** - Parse and summarize stack traces from logs
 - **Git Summary** - Summarize recent commits in natural language
 
+### 🌐 Network Utilities
+- **Show Ports** - Display which processes are using which ports
+
+### 🔌 API Development Tools
+- **API Tester** - Test API endpoints from YAML configuration files
+
+### 📚 Documentation Automation
+- **Changelog Generator** - Auto-generate CHANGELOG.md from Git commits
+
+### 🗄️ Database Utilities
+- **Database Backup** - Automated database backups with compression and rotation (PostgreSQL, MySQL, MongoDB, SQLite)
+
+### 📁 File Management
+- **Deduplicate** - Find and remove duplicate files to reclaim disk space
+
+### 🔒 Security Tools
+- **SSL Cert Checker** - Monitor SSL certificate expiration and validity
+
+### 🛠️ Development Workflow
+- **Project Scaffolder** - Bootstrap new projects from templates (Java, Kotlin, Python, Node.js, TypeScript, Go)
+
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -124,6 +145,13 @@ devscripts <category> <command> [options]
 - `env` - Environment setup
 - `productivity` - Productivity tools
 - `ai` - AI-powered analysis
+- `net` - Network utilities
+- `api` - API development tools
+- `docs` - Documentation automation
+- `db` - Database utilities
+- `files` - File management
+- `security` - Security tools
+- `dev` - Development workflow
 
 ## 📚 Available Commands
 
@@ -230,6 +258,203 @@ devscripts ai git-summary
 devscripts ai git-summary --since 30d --author "John Doe"
 devscripts ai git-summary --output summary.txt
 ```
+
+### Network Commands
+
+```bash
+# Show which processes are using which ports
+devscripts net show-ports
+
+# Check specific port
+devscripts net show-ports --port 8080
+
+# Filter by process name
+devscripts net show-ports --process nginx
+
+# Show only listening ports
+devscripts net show-ports --listening
+
+# Show only TCP ports
+devscripts net show-ports --tcp --sort port
+```
+
+### API Commands
+
+```bash
+# Test API endpoints from YAML file
+devscripts api test api-tests.yml
+
+# Run with verbose output
+devscripts api test api-tests.yml --verbose
+
+# Save responses to files
+devscripts api test api-tests.yml --save-responses --output ./responses
+
+# Stop on first failure
+devscripts api test api-tests.yml --fail-fast
+```
+
+**Example YAML config (`api-tests.yml`):**
+```yaml
+base_url: https://api.example.com
+headers:
+  Authorization: Bearer token123
+  Content-Type: application/json
+
+tests:
+  - name: Get user
+    method: GET
+    path: /users/1
+    expect_status: 200
+    expect_contains: "email"
+
+  - name: Create user
+    method: POST
+    path: /users
+    body:
+      name: John Doe
+      email: john@example.com
+    expect_status: 201
+```
+
+### Documentation Commands
+
+```bash
+# Generate changelog from last tag
+devscripts docs changelog
+
+# Generate for specific version
+devscripts docs changelog --version 1.2.0
+
+# Generate since specific tag
+devscripts docs changelog --since v1.0.0 --version 1.1.0
+
+# Save to custom file
+devscripts docs changelog --output RELEASE_NOTES.md
+
+# Don't prepend to existing file
+devscripts docs changelog --no-prepend
+```
+
+### Database Commands
+
+```bash
+# Backup PostgreSQL database
+devscripts db backup postgresql://user:pass@localhost/mydb
+
+# Backup MySQL database
+devscripts db backup mysql://root:password@localhost/myapp
+
+# Backup MongoDB database
+devscripts db backup mongodb://user:pass@localhost:27017/mydb
+
+# Backup SQLite database
+devscripts db backup /path/to/database.db
+
+# Custom output directory and retention
+devscripts db backup postgresql://localhost/mydb --output ~/backups --keep-days 30
+
+# Disable automatic rotation
+devscripts db backup mysql://localhost/mydb --keep-days 0
+```
+
+### File Management Commands
+
+```bash
+# Find duplicates in current directory
+devscripts files deduplicate
+
+# Find duplicates in specific directory
+devscripts files deduplicate ~/Downloads
+
+# Preview duplicates (dry run)
+devscripts files deduplicate ~/Downloads
+
+# Delete duplicates (keeps one copy)
+devscripts files deduplicate ~/Downloads --delete
+
+# Only check specific file types
+devscripts files deduplicate ~/Pictures --extensions .jpg,.jpeg,.png
+
+# Use SHA256 for more secure hashing
+devscripts files deduplicate ~/Documents --algorithm sha256
+
+# Keep oldest file from each duplicate group
+devscripts files deduplicate ~/Downloads --delete --keep oldest
+
+# Interactive deletion (choose which to delete)
+devscripts files deduplicate ~/Downloads --delete --interactive
+```
+
+### Security Commands
+
+```bash
+# Check SSL certificate for a single domain
+devscripts security check-certs example.com
+
+# Check multiple domains
+devscripts security check-certs example.com google.com github.com
+
+# Check domains from a file
+devscripts security check-certs --file domains.txt
+
+# Custom warning thresholds
+devscripts security check-certs example.com --warn-days 60 --critical-days 14
+
+# Show detailed certificate information
+devscripts security check-certs example.com --verbose
+
+# Check non-standard port
+devscripts security check-certs example.com --port 8443
+```
+
+**Example domains file (`domains.txt`):**
+```
+example.com
+google.com
+github.com
+# Comments are supported
+```
+
+### Development Commands
+
+```bash
+# Create Java project with Gradle
+devscripts dev scaffold my-app --type java-gradle --group com.mycompany
+
+# Create Java project with Maven
+devscripts dev scaffold my-app --type java-maven --group com.mycompany
+
+# Create Kotlin project with Gradle
+devscripts dev scaffold my-app --type kotlin-gradle --group com.mycompany
+
+# Create Python project
+devscripts dev scaffold my-app --type python
+
+# Create Node.js project
+devscripts dev scaffold my-app --type node
+
+# Create TypeScript project
+devscripts dev scaffold my-app --type typescript
+
+# Create Go project
+devscripts dev scaffold my-app --type go
+
+# Create in custom directory
+devscripts dev scaffold my-app --type python --output ~/projects
+
+# Without Git initialization
+devscripts dev scaffold my-app --type python --no-git
+```
+
+**Supported Project Templates:**
+- `java-gradle`: Java with Gradle build system
+- `java-maven`: Java with Maven build system
+- `kotlin-gradle`: Kotlin with Gradle build system
+- `python`: Python project with pip/setuptools
+- `node`: Node.js project with npm
+- `typescript`: TypeScript project
+- `go`: Go module project
 
 ## 🐳 Docker Usage
 
